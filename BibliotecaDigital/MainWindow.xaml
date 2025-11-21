@@ -1,0 +1,56 @@
+﻿<Window x:Class="BibliotecaDigital.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BibliotecaDigital"
+        mc:Ignorable="d"
+        Title="Biblioteca Digital" Height="500" Width="900">
+
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="2*"/>
+        </Grid.ColumnDefinitions>
+        <!--Libros-->
+        <StackPanel Grid.Column="0" Margin="5">
+            <TextBlock Text="Libros" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center"/>
+            <DataGrid x:Name="dgLibros" AutoGenerateColumns="False" Height="300" CanUserAddRows="False" CanUserDeleteRows="True" SelectionChanged="dgLibros_SelectionChanged" ItemsSource="{Binding Libros}" CellEditEnding="dgLibros_CellEditEnding" CurrentCellChanged="dgLibros_CurrentCellChanged">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Título" Binding="{Binding Titulo}" Width="*"/>
+                    <DataGridTextColumn Header="Autor" Binding="{Binding Autor}" Width="*"/>
+                    <DataGridCheckBoxColumn Header="Prestado" Binding="{Binding Prestado}" Width="Auto"/>
+                </DataGrid.Columns>
+            </DataGrid>
+            <Button Content="+ Agregar Libro" Click="AgregarLibro_Click" Margin="0,5,0,0" Cursor="Hand" Background="#FF34C069" Foreground="White" FontWeight="Bold"/>
+            <Button x:Name="bEliminarLibro" Content="Eliminar Libro" Click="EliminarLibro_Click" Margin="0,5,0,0" Cursor="Hand" FontWeight="Bold" Background="#FFFF1111" Foreground="White" IsEnabled="False"/>
+        </StackPanel>
+        <!--Usuarios-->
+        <StackPanel Grid.Column="1" Margin="5">
+            <TextBlock Text="Usuarios" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center"/>
+            <DataGrid x:Name="dgUsuarios" AutoGenerateColumns="False" Height="300" CanUserAddRows="False" CanUserDeleteRows="True" SelectionChanged="dgUsuarios_SelectionChanged" ItemsSource="{Binding Usuarios}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Nombre" Binding="{Binding Nombre}" Width="*"/>
+                    <DataGridTextColumn Header="Teléfono" Binding="{Binding Telefono}" Width="*"/>
+                    <DataGridTextColumn Header="Correo" Binding="{Binding Correo}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+            <Button Content="+ Agregar Usuario" Click="AgregarUsuario_Click" Margin="0,5,0,0" Cursor="Hand" Background="#FF34C069" Foreground="White" FontWeight="Bold"/>
+            <Button x:Name="bEliminarUsuario" Content="Eliminar Usuario" Click="EliminarUsuario_Click" Margin="0,5,0,0" Cursor="Hand" FontWeight="Bold" Background="#FFFF1111" Foreground="White" IsEnabled="False"/>
+        </StackPanel>
+        <!--Préstamos-->
+        <StackPanel Grid.Column="2" Margin="5">
+            <TextBlock Text="Préstamos" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center"/>
+            <DataGrid x:Name="dgPrestamos" AutoGenerateColumns="False" Height="300" CanUserAddRows="False" IsReadOnly="True" ItemsSource="{Binding Prestamos}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Libro" Binding="{Binding NombreLibro}" Width="*"/>
+                    <DataGridTextColumn Header="Usuario" Binding="{Binding NombreUsuario}" Width="*"/>
+                    <DataGridTextColumn Header="Fecha" Binding="{Binding FechaPrestamo}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+            <Button Content="Prestar" Click="Prestar_Click" Margin="0,5,0,0" Cursor="Hand" Background="#FF34C069" Foreground="White" FontWeight="Bold"/>
+            <Button Content="Devolver" Click="Devolver_Click" Margin="0,5,0,0" Cursor="Hand" Background="#FF34C069" Foreground="White" FontWeight="Bold"/>
+        </StackPanel>
+    </Grid>
+</Window>
